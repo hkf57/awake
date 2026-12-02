@@ -10,6 +10,16 @@ cd "$ROOT"
 swift build -c release
 
 launchctl bootout "gui/$UID/$BUNDLE_ID" 2>/dev/null || true
+for attempt in {1..50}; do
+    if ! launchctl print "gui/$UID/$BUNDLE_ID" >/dev/null 2>&1; then
+        break
+    fi
+    if [ "$attempt" -eq 50 ]; then
+        printf 'Awake did not shut down before reinstall\n' >&2
+        exit 1
+    fi
+    sleep 0.1
+done
 mkdir -p "$APP/Contents/MacOS" "$HOME/Library/LaunchAgents"
 rm -f "$APP/Contents/MacOS/Awake"
 cp "$ROOT/.build/release/Awake" "$APP/Contents/MacOS/Awake"

@@ -46,19 +46,26 @@ enum AwakeCLI {
     }
 
     private static func printStatus() {
-        let state = StateStore(paths: .applicationSupport()).load()
-        guard let session = state.currentSession else {
-            print("Inactive")
-            return
-        }
-        print("Active: \(session.source.rawValue)")
-        print("Started: \(ISO8601DateFormatter().string(from: session.startDate))")
-        if let endDate = session.endDate {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "HH:mm"
-            print("Ends at: \(formatter.string(from: endDate))")
+        let paths = AwakePaths.applicationSupport()
+        let state = StateStore(paths: paths).load()
+        let config = (try? ConfigStore(paths: paths).load()) ?? .default
+        if let session = state.currentSession {
+            print("Active: \(session.source.rawValue)")
+            print("Started: \(ISO8601DateFormatter().string(from: session.startDate))")
+            if let endDate = session.endDate {
+                let formatter = DateFormatter()
+                formatter.dateFormat = "HH:mm"
+                print("Ends at: \(formatter.string(from: endDate))")
+            } else {
+                print("Ends at: indefinite")
+            }
         } else {
-            print("Ends at: indefinite")
+            print("Inactive")
+        }
+        let lidClosed = LidClosedController.currentStatus(paths: paths, config: config, state: state)
+        print("Lid closed: \(lidClosed.rawValue)")
+        if lidClosed == .needsSetup {
+            print(LidClosedController.setupMessage)
         }
     }
 

@@ -10,3 +10,4 @@ if [ -L "$HOME/.local/bin/awake" ]; then
     rm -f "$HOME/.local/bin/awake"
 fi
 printf 'Uninstalled Awake. Config and state were left in ~/Library/Application Support/Awake.\n'
+printf 'To remove the optional sudoers rule, run: sudo scripts/install-privileged.sh --uninstall\n'

@@ -4,11 +4,13 @@ public struct AwakePaths: Sendable {
     public let directory: URL
     public let config: URL
     public let state: URL
+    public let lidClosedMarker: URL
 
     public init(directory: URL) {
         self.directory = directory
         self.config = directory.appendingPathComponent("config.json")
         self.state = directory.appendingPathComponent("state.json")
+        self.lidClosedMarker = directory.appendingPathComponent("lid-closed.marker")
     }
 
     public static func applicationSupport(fileManager: FileManager = .default) -> AwakePaths {

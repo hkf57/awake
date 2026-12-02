@@ -1,5 +1,6 @@
 import AppKit
 import AwakeCore
+import Darwin
 import Foundation
 import IOKit.ps
 
@@ -9,10 +10,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let configStore: ConfigStore
     private let stateStore: StateStore
     private let assertions = PowerAssertions()
+    private let lidClosed: LidClosedController
     private var config: Config
     private var state: AwakeState
     private var statusItem: NSStatusItem?
     private var timer: Timer?
+    private var signalSources: [DispatchSourceSignal] = []
+    private var terminatingFromSignal = false
 
     init(paths: AwakePaths, config: Config) {
         self.paths = paths
@@ -20,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.configStore = ConfigStore(paths: paths)
         self.stateStore = StateStore(paths: paths)
         self.state = StateStore(paths: paths).load()
+        self.lidClosed = LidClosedController(paths: paths)
         super.init()
     }
 
@@ -30,6 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let center = DistributedNotificationCenter.default()
         center.addObserver(self, selector: #selector(startFromCLI), name: .awakeStart, object: nil)
         center.addObserver(self, selector: #selector(stopFromCLI), name: .awakeStop, object: nil)
+        installSignalHandlers()
 
         if state.currentSession?.hasExpired(at: Date()) == true {
             state.currentSession = nil
@@ -47,9 +53,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         timer?.invalidate()
+        lidClosed.update(sessionNeedsLidClosed: false)
         assertions.stop()
-        state.currentSession = nil
-        try? stateStore.save(state)
+        if !terminatingFromSignal {
+            state.currentSession = nil
+            try? stateStore.save(state)
+        }
     }
 
     @objc private func reconcileTimer() {
@@ -142,6 +151,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func updateUI() {
         let active = state.currentSession != nil
         assertions.update(active: active, allowDisplaySleep: config.allowDisplaySleep)
+        let needsLidClosed = state.currentSession.map { config.requiresLidClosedMode(for: $0.source) } ?? false
+        lidClosed.update(sessionNeedsLidClosed: needsLidClosed)
         let symbol = active ? "sun.max.fill" : "sun.max"
         statusItem?.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Awake")
         rebuildMenu()
@@ -158,6 +169,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let statusMenuItem = NSMenuItem(title: status, action: nil, keyEquivalent: "")
         statusMenuItem.isEnabled = false
         menu.addItem(statusMenuItem)
+        if lidClosed.status == .needsSetup {
+            let setup = NSMenuItem(title: LidClosedController.setupMessage, action: nil, keyEquivalent: "")
+            setup.isEnabled = false
+            menu.addItem(setup)
+        }
         menu.addItem(.separator())
 
         let start = NSMenuItem(title: "Start Session", action: #selector(startSession), keyEquivalent: "")
@@ -180,6 +196,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quit.target = self
         menu.addItem(quit)
         statusItem?.menu = menu
+    }
+
+    private func installSignalHandlers() {
+        for signalNumber in [SIGTERM, SIGINT] {
+            signal(signalNumber, SIG_IGN)
+            let source = DispatchSource.makeSignalSource(signal: signalNumber, queue: .main)
+            source.setEventHandler {
+                Task { @MainActor in
+                    self.terminatingFromSignal = true
+                    NSApplication.shared.terminate(nil)
+                }
+            }
+            source.resume()
+            signalSources.append(source)
+        }
     }
 
     private func shouldEndForBattery() -> Bool {
