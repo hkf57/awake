@@ -1,0 +1,422 @@
+Amphetamine settings dump
+Generated: 2026-12-02T05:30:28Z (UTC)
+Bundle ID: com.if.Amphetamine
+App: /Applications/Amphetamine.app
+Plist: /Users/charles.lee/Library/Containers/com.if.Amphetamine/Data/Library/Preferences/com.if.Amphetamine.plist
+
+===================================================================
+## defaults read com.if.Amphetamine
+===================================================================
+{
+    "Adjust Volume For CDM Warning" = 0;
+    "Allow Closed-Display Sleep" = 1;
+    "Allow Display Sleep" = 0;
+    "Allow Display Sleep When Screen Is Locked" = 0;
+    "Allow Screen Saver" = 1;
+    "Always Ask to End For Low Battery" = 0;
+    "Ask To Install Power Protect" = 1;
+    "Auto Remove Notifications" = 1;
+    "Default Duration" = 0;
+    DefaultHotkeyAction = 0;
+    "Drive Alive Data" =     (
+    );
+    "Drive Wake Interval" = 10;
+    "Enable CDM Warning" = 0;
+    "Enable Drive Alive" = 0;
+    "Enable Mouse Movement" = 0;
+    "Enable Notification Sound" = 1;
+    "Enable Session Auto End Notifications" = 1;
+    "Enable Session Auto Start Notifications" = 1;
+    "Enable Session Extend Sound" = 1;
+    "Enable Session Notifications" = 0;
+    "Enable Session State Sound" = 1;
+    "Enable Statistics" = 1;
+    "Enable Triggers" = 1;
+    "End Session On Low Battery" = 1;
+    "End Sessions On Forced Sleep" = 1;
+    "End Sessions when FUS" = 0;
+    "Hide Dock Icon" = 1;
+    "Icon Style" = 0;
+    "Ignore Battery on AC" = 0;
+    "Lock Screen After Inactivity" = 0;
+    "Lock Screen For CDM" = 0;
+    "Lock Screen Inactivity Delay" = 60;
+    "Low Battery Percent" = 10;
+    "Lower Icon Opacity" = 0;
+    "Manage Status Item Image Padding" = 0;
+    "Mouse Movement Inactivity Delay" = 300;
+    "Mouse Movement Interval" = 60;
+    "Mouse Movement Smoothness" = 1;
+    "Notification Sound End" = 0;
+    "Notification Sound Start" = 0;
+    "Reduce Motion" = 0;
+    "Repeat CDM Warning" = 0;
+    "Repeat Interval For CDM Warning" = 300;
+    "Restart DD Session on AC Reconnect" = 0;
+    "Screen Lock Uses Mouse Activity" = 0;
+    "Screen Saver Delay" = 5;
+    "Session Durations" =     (
+        0,
+        18755,
+        35490,
+        36000,
+        36000,
+        36000,
+        36000,
+        36000,
+        35999,
+        36000,
+        35999,
+        36000,
+        35785,
+        35743,
+        35999,
+        35471,
+        35996,
+        36000,
+        35999,
+        35999,
+        36000,
+        36000,
+        29126,
+        35999,
+        35999
+    );
+    "Session End Time Calcuation" = 0;
+    "Session Notification Interval" = 60;
+    "Show Seconds In Bar Time Remaining" = 0;
+    "Show Session Details In Menu" = 1;
+    "Show Session Time In Status Bar" = 0;
+    "Show Welcome Window" = 0;
+    "Show Woke Drives In Menu" = 0;
+    "Start Session At Launch" = 0;
+    "Start Session On Wake" = 0;
+    StartNewSessionHotkeyDuration = 0;
+    "Status Bar Font Size" = 0;
+    "Status Bar Session Time Format" = 0;
+    "Status Item Click" = 0;
+    "Status Item Image Padding" = 8;
+    "Stop Mouse Movement" = 0;
+    "Stop Mouse Movement Inactivity Delay" = 1800;
+    "Suppress Trigger Session Prefs Change Warning" = 0;
+    "Total Session Run Time" = 838359;
+    "Trigger Data" =     (
+                {
+            AllowSysSleepOnClsdDisp = 0;
+            Days =             (
+                2,
+                3,
+                4,
+                5,
+                6
+            );
+            Enabled = 1;
+            Name = Start;
+            StartTime = "07:00";
+            StopTime = "17:00";
+            TypeIDs =             (
+                7
+            );
+        }
+    );
+    "Use 24 Hour Clock" = 0;
+    "Volume Level For CDM Warning" = 5;
+    cdmEnabled = 1;
+}
+
+===================================================================
+## XML plist (verbatim, plutil -convert xml1)
+===================================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Adjust Volume For CDM Warning</key>
+	<integer>0</integer>
+	<key>Allow Closed-Display Sleep</key>
+	<integer>1</integer>
+	<key>Allow Display Sleep</key>
+	<integer>0</integer>
+	<key>Allow Display Sleep When Screen Is Locked</key>
+	<integer>0</integer>
+	<key>Allow Screen Saver</key>
+	<integer>1</integer>
+	<key>Always Ask to End For Low Battery</key>
+	<integer>0</integer>
+	<key>Ask To Install Power Protect</key>
+	<true/>
+	<key>Auto Remove Notifications</key>
+	<integer>1</integer>
+	<key>Default Duration</key>
+	<integer>0</integer>
+	<key>DefaultHotkeyAction</key>
+	<integer>0</integer>
+	<key>Drive Alive Data</key>
+	<array/>
+	<key>Drive Wake Interval</key>
+	<string>10</string>
+	<key>Enable CDM Warning</key>
+	<integer>0</integer>
+	<key>Enable Drive Alive</key>
+	<integer>0</integer>
+	<key>Enable Mouse Movement</key>
+	<integer>0</integer>
+	<key>Enable Notification Sound</key>
+	<integer>1</integer>
+	<key>Enable Session Auto End Notifications</key>
+	<integer>1</integer>
+	<key>Enable Session Auto Start Notifications</key>
+	<integer>1</integer>
+	<key>Enable Session Extend Sound</key>
+	<integer>1</integer>
+	<key>Enable Session Notifications</key>
+	<integer>0</integer>
+	<key>Enable Session State Sound</key>
+	<integer>1</integer>
+	<key>Enable Statistics</key>
+	<integer>1</integer>
+	<key>Enable Triggers</key>
+	<integer>1</integer>
+	<key>End Session On Low Battery</key>
+	<integer>1</integer>
+	<key>End Sessions On Forced Sleep</key>
+	<integer>1</integer>
+	<key>End Sessions when FUS</key>
+	<integer>0</integer>
+	<key>Hide Dock Icon</key>
+	<integer>1</integer>
+	<key>Icon Style</key>
+	<integer>0</integer>
+	<key>Ignore Battery on AC</key>
+	<integer>0</integer>
+	<key>Lock Screen After Inactivity</key>
+	<integer>0</integer>
+	<key>Lock Screen For CDM</key>
+	<integer>0</integer>
+	<key>Lock Screen Inactivity Delay</key>
+	<integer>60</integer>
+	<key>Low Battery Percent</key>
+	<integer>10</integer>
+	<key>Lower Icon Opacity</key>
+	<integer>0</integer>
+	<key>Manage Status Item Image Padding</key>
+	<integer>0</integer>
+	<key>Mouse Movement Inactivity Delay</key>
+	<integer>300</integer>
+	<key>Mouse Movement Interval</key>
+	<integer>60</integer>
+	<key>Mouse Movement Smoothness</key>
+	<integer>1</integer>
+	<key>Notification Sound End</key>
+	<integer>0</integer>
+	<key>Notification Sound Start</key>
+	<integer>0</integer>
+	<key>Reduce Motion</key>
+	<integer>0</integer>
+	<key>Repeat CDM Warning</key>
+	<integer>0</integer>
+	<key>Repeat Interval For CDM Warning</key>
+	<integer>300</integer>
+	<key>Restart DD Session on AC Reconnect</key>
+	<integer>0</integer>
+	<key>Screen Lock Uses Mouse Activity</key>
+	<integer>0</integer>
+	<key>Screen Saver Delay</key>
+	<integer>5</integer>
+	<key>Session Durations</key>
+	<array>
+		<integer>0</integer>
+		<integer>18755</integer>
+		<integer>35490</integer>
+		<integer>36000</integer>
+		<integer>36000</integer>
+		<integer>36000</integer>
+		<integer>36000</integer>
+		<integer>36000</integer>
+		<integer>35999</integer>
+		<integer>36000</integer>
+		<integer>35999</integer>
+		<integer>36000</integer>
+		<integer>35785</integer>
+		<integer>35743</integer>
+		<integer>35999</integer>
+		<integer>35471</integer>
+		<integer>35996</integer>
+		<integer>36000</integer>
+		<integer>35999</integer>
+		<integer>35999</integer>
+		<integer>36000</integer>
+		<integer>36000</integer>
+		<integer>29126</integer>
+		<integer>35999</integer>
+		<integer>35999</integer>
+	</array>
+	<key>Session End Time Calcuation</key>
+	<integer>0</integer>
+	<key>Session Notification Interval</key>
+	<integer>60</integer>
+	<key>Show Seconds In Bar Time Remaining</key>
+	<integer>0</integer>
+	<key>Show Session Details In Menu</key>
+	<integer>1</integer>
+	<key>Show Session Time In Status Bar</key>
+	<integer>0</integer>
+	<key>Show Welcome Window</key>
+	<integer>0</integer>
+	<key>Show Woke Drives In Menu</key>
+	<integer>0</integer>
+	<key>Start Session At Launch</key>
+	<integer>0</integer>
+	<key>Start Session On Wake</key>
+	<integer>0</integer>
+	<key>StartNewSessionHotkeyDuration</key>
+	<integer>0</integer>
+	<key>Status Bar Font Size</key>
+	<integer>0</integer>
+	<key>Status Bar Session Time Format</key>
+	<integer>0</integer>
+	<key>Status Item Click</key>
+	<integer>0</integer>
+	<key>Status Item Image Padding</key>
+	<integer>8</integer>
+	<key>Stop Mouse Movement</key>
+	<integer>0</integer>
+	<key>Stop Mouse Movement Inactivity Delay</key>
+	<integer>1800</integer>
+	<key>Suppress Trigger Session Prefs Change Warning</key>
+	<false/>
+	<key>Total Session Run Time</key>
+	<integer>838359</integer>
+	<key>Trigger Data</key>
+	<array>
+		<dict>
+			<key>AllowSysSleepOnClsdDisp</key>
+			<false/>
+			<key>Days</key>
+			<array>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+			</array>
+			<key>Enabled</key>
+			<true/>
+			<key>Name</key>
+			<string>Start</string>
+			<key>StartTime</key>
+			<string>07:00</string>
+			<key>StopTime</key>
+			<string>17:00</string>
+			<key>TypeIDs</key>
+			<array>
+				<string>7</string>
+			</array>
+		</dict>
+	</array>
+	<key>Use 24 Hour Clock</key>
+	<integer>0</integer>
+	<key>Volume Level For CDM Warning</key>
+	<integer>5</integer>
+	<key>cdmEnabled</key>
+	<true/>
+</dict>
+</plist>
+
+===================================================================
+## JSON plist (plutil -convert json)
+===================================================================
+{"Show Seconds In Bar Time Remaining":0,"Auto Remove Notifications":1,"Mouse Movement Interval":60,"Enable CDM Warning":0,"Session Notification Interval":60,"Allow Screen Saver":1,"Lock Screen After Inactivity":0,"Restart DD Session on AC Reconnect":0,"End Sessions On Forced Sleep":1,"StartNewSessionHotkeyDuration":0,"Volume Level For CDM Warning":5,"Screen Lock Uses Mouse Activity":0,"Enable Session Notifications":0,"Stop Mouse Movement":0,"Notification Sound End":0,"Manage Status Item Image Padding":0,"Suppress Trigger Session Prefs Change Warning":false,"Enable Session Auto End Notifications":1,"Enable Statistics":1,"Always Ask to End For Low Battery":0,"Status Bar Font Size":0,"Allow Closed-Display Sleep":1,"DefaultHotkeyAction":0,"Lower Icon Opacity":0,"Icon Style":0,"Allow Display Sleep":0,"Mouse Movement Smoothness":1,"Ask To Install Power Protect":true,"Ignore Battery on AC":0,"Allow Display Sleep When Screen Is Locked":0,"Notification Sound Start":0,"Show Session Time In Status Bar":0,"End Sessions when FUS":0,"Mouse Movement Inactivity Delay":300,"Enable Notification Sound":1,"Repeat CDM Warning":0,"Enable Drive Alive":0,"Enable Session Extend Sound":1,"Screen Saver Delay":5,"Lock Screen For CDM":0,"Hide Dock Icon":1,"Status Item Image Padding":8,"Trigger Data":[{"Days":[2,3,4,5,6],"StartTime":"07:00","TypeIDs":["7"],"AllowSysSleepOnClsdDisp":false,"StopTime":"17:00","Enabled":true,"Name":"Start"}],"Enable Mouse Movement":0,"End Session On Low Battery":1,"Show Welcome Window":0,"Reduce Motion":0,"Lock Screen Inactivity Delay":60,"Enable Triggers":1,"Status Item Click":0,"Enable Session Auto Start Notifications":1,"Total Session Run Time":838359,"Status Bar Session Time Format":0,"Repeat Interval For CDM Warning":300,"Stop Mouse Movement Inactivity Delay":1800,"Start Session At Launch":0,"cdmEnabled":true,"Start Session On Wake":0,"Show Woke Drives In Menu":0,"Default Duration":0,"Session Durations":[0,18755,35490,36000,36000,36000,36000,36000,35999,36000,35999,36000,35785,35743,35999,35471,35996,36000,35999,35999,36000,36000,29126,35999,35999],"Adjust Volume For CDM Warning":0,"Show Session Details In Menu":1,"Low Battery Percent":10,"Drive Alive Data":[],"Drive Wake Interval":"10","Enable Session State Sound":1,"Session End Time Calcuation":0,"Use 24 Hour Clock":0}
+===================================================================
+## Other files under container Data/Library
+===================================================================
+--- Application Support/Amphetamine ---
+== /Users/charles.lee/Library/Containers/com.if.Amphetamine/Data/Library/Application Support/Amphetamine/cdmPowerAdapter/cdmPowerAdapter.amphetamine ==
+-rw-r--r-- 1 charles.lee staff 18 Nov 25 07:02 /Users/charles.lee/Library/Containers/com.if.Amphetamine/Data/Library/Application Support/Amphetamine/cdmPowerAdapter/cdmPowerAdapter.amphetamine
+-- content --
+CDM session active
+--- Logs / Caches / Saved Application State (all empty) ---
+/Users/charles.lee/Library/Containers/com.if.Amphetamine/Data/Library/Caches:
+total 0
+drwx------  2 charles.lee staff  64 Oct 22 11:46 .
+drwx------ 30 charles.lee staff 960 Oct 22 11:46 ..
+
+/Users/charles.lee/Library/Containers/com.if.Amphetamine/Data/Library/Logs:
+total 0
+drwx------  2 charles.lee staff  64 Oct 22 11:46 .
+drwx------ 30 charles.lee staff 960 Oct 22 11:46 ..
+
+/Users/charles.lee/Library/Containers/com.if.Amphetamine/Data/Library/Saved Application State:
+total 0
+drwx------  2 charles.lee staff  64 Oct 22 11:46 .
+drwx------ 30 charles.lee staff 960 Oct 22 11:46 ..
+
+--- NSKeyedArchiver blob scan ---
+grep -rl NSKeyedArchiver ~/Library/Containers/com.if.Amphetamine/ -> (none found)
+No <data> values present in the preferences plist; Trigger Data is plain dicts. No archiver blobs to decode.
+
+--- Group Containers matching *Amphetamine* / *com.if.* ---
+ls: cannot access '/Users/charles.lee/Library/Group Containers/*Amphetamine*': No such file or directory
+ls: cannot access '/Users/charles.lee/Library/Group Containers/*com.if.*': No such file or directory
+
+===================================================================
+## Launch-at-login registration (sfltool dumpbtm)
+===================================================================
+                 Name: Amphetamine
+       Developer Name: (null)
+      Team Identifier: U5SR49N3PT
+                 Type: app (0x2)
+                Flags: [ sandboxed ] (0x40)
+          Disposition: [enabled, allowed, notified] (0xb)
+           Identifier: 2.com.if.Amphetamine
+                  URL: /Applications/Amphetamine.app
+           Generation: 2
+    Bundle Identifier: com.if.Amphetamine
+Login item helper bundled: /Applications/Amphetamine.app/Contents/Library/LoginItems/AmphetamineLoginHelper.app
+
+===================================================================
+## Toolchain
+===================================================================
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+$ uname -m
+arm64
+
+$ xcode-select -p
+/Library/Developer/CommandLineTools
+
+$ swift --version
+swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx27.0.0
+
+$ xcodebuild -version
+xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+
+$ which caffeinate
+/usr/bin/caffeinate
+-rwxr-xr-x 1 root wheel 217632 Sep 24 17:10 /usr/bin/caffeinate
+
+$ which pmset
+/usr/bin/pmset
+-rwxr-xr-x 1 root wheel 565168 Sep 24 17:10 /usr/bin/pmset
+
+$ pmset -g
+System-wide power settings:
+ SleepDisabled		1
+Currently in use:
+ standby              1
+ Sleep On Power Button 1
+ hibernatefile        /var/vm/sleepimage
+ powernap             1
+ networkoversleep     0
+ disksleep            10
+ sleep                0 (sleep prevented by appstored, sharingd, powerd, omp, omp)
+ hibernatemode        3
+ ttyskeepawake        1
+ displaysleep         10 (display sleep prevented by remoting_me2me_host)
+ tcpkeepalive         1
+ lowpowermode         0
+ womp                 1
