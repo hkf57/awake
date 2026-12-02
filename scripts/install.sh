@@ -49,6 +49,17 @@ cat > "$AGENT" <<PLIST
 PLIST
 launchctl bootstrap "gui/$UID" "$AGENT"
 
+for attempt in {1..50}; do
+    if lsappinfo find "bundleid=$BUNDLE_ID" >/dev/null 2>&1; then
+        break
+    fi
+    if [ "$attempt" -eq 50 ]; then
+        printf 'Awake did not register with LaunchServices\n' >&2
+        exit 1
+    fi
+    sleep 0.1
+done
+
 if [ -d "$HOME/.local/bin" ] || [[ ":$PATH:" == *":$HOME/.local/bin:"* ]]; then
     mkdir -p "$HOME/.local/bin"
     ln -sf "$APP/Contents/MacOS/Awake" "$HOME/.local/bin/awake"
