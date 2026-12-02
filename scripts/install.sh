@@ -50,7 +50,7 @@ PLIST
 launchctl bootstrap "gui/$UID" "$AGENT"
 
 for attempt in {1..50}; do
-    if lsappinfo find "bundleid=$BUNDLE_ID" >/dev/null 2>&1; then
+    if lsappinfo info -app "$BUNDLE_ID" 2>/dev/null | grep -q "bundleID=\"$BUNDLE_ID\""; then
         break
     fi
     if [ "$attempt" -eq 50 ]; then

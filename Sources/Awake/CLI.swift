@@ -24,17 +24,25 @@ enum AwakeCLI {
     }
 
     private static func send(_ name: Notification.Name) -> Int32 {
-        guard !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty else {
-            FileHandle.standardError.write(Data("Awake is not running. Open ~/Applications/Awake.app first.\n".utf8))
-            return 1
-        }
-        DistributedNotificationCenter.default().postNotificationName(
-            name,
-            object: nil,
-            userInfo: nil,
-            deliverImmediately: true
-        )
-        return 0
+        let deadline = Date().addingTimeInterval(2)
+        repeat {
+            if !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty {
+                DistributedNotificationCenter.default().postNotificationName(
+                    name,
+                    object: nil,
+                    userInfo: nil,
+                    deliverImmediately: true
+                )
+                let session = StateStore(paths: .applicationSupport()).load().currentSession
+                if (name == startNotification && session != nil) || (name == stopNotification && session == nil) {
+                    return 0
+                }
+            }
+            Thread.sleep(forTimeInterval: 0.05)
+        } while Date() < deadline
+
+        FileHandle.standardError.write(Data("Awake is not running or did not respond.\n".utf8))
+        return 1
     }
 
     private static func printStatus() {
