@@ -26,8 +26,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem = item
-        item.button?.target = self
-        item.button?.action = #selector(showMenu)
 
         let center = DistributedNotificationCenter.default()
         center.addObserver(self, selector: #selector(startFromCLI), name: .awakeStart, object: nil)
@@ -52,13 +50,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         assertions.stop()
         state.currentSession = nil
         try? stateStore.save(state)
-    }
-
-    @objc private func showMenu() {
-        rebuildMenu()
-        if let item = statusItem, let button = item.button {
-            item.menu?.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height), in: button)
-        }
     }
 
     @objc private func reconcileTimer() {
