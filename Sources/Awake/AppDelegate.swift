@@ -94,8 +94,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func endSession(suppressSchedule: Bool) {
         guard let session = state.currentSession else { return }
-        if suppressSchedule, session.source == .schedule {
-            state.suppressedWindowStart = session.scheduleWindowStart
+        if suppressSchedule {
+            state.suppressedWindowStart = config.schedule.suppressionAfterUserEnd(
+                at: Date(),
+                session: session,
+                current: state.suppressedWindowStart
+            )
         }
         state.currentSession = nil
         saveAndUpdate()

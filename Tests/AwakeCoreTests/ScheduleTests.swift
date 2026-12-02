@@ -63,6 +63,62 @@ struct ScheduleTests {
         ) != nil)
     }
 
+    @Test
+    func manualEndInsideWindowSuppressesCurrentWindow() throws {
+        let schedule = ScheduleConfig()
+        let manual = Session(startDate: date(2026, 12, 2, 6, 50), source: .manual)
+        let suppression = schedule.suppressionAfterUserEnd(
+            at: date(2026, 12, 2, 8, 0),
+            session: manual,
+            current: nil,
+            calendar: calendar
+        )
+        #expect(suppression == date(2026, 12, 2, 7, 0))
+        #expect(try schedule.sessionToStart(
+            at: date(2026, 12, 2, 8, 0).addingTimeInterval(30),
+            currentSession: nil,
+            suppressedWindowStart: suppression,
+            calendar: calendar
+        ) == nil)
+        #expect(try schedule.sessionToStart(
+            at: date(2026, 12, 3, 8, 0),
+            currentSession: nil,
+            suppressedWindowStart: suppression,
+            calendar: calendar
+        ) != nil)
+    }
+
+    @Test
+    func manualEndOutsideWindowKeepsExistingSuppression() throws {
+        let schedule = ScheduleConfig()
+        let existing = date(2026, 12, 1, 7, 0)
+        let manual = Session(startDate: date(2026, 12, 2, 17, 30), source: .manual)
+        let suppression = schedule.suppressionAfterUserEnd(
+            at: date(2026, 12, 2, 18, 0),
+            session: manual,
+            current: existing,
+            calendar: calendar
+        )
+        #expect(suppression == existing)
+    }
+
+    @Test
+    func scheduleSessionSuppressionUsesItsOwnWindowStart() throws {
+        let schedule = ScheduleConfig()
+        let scheduled = Session(
+            startDate: date(2026, 12, 2, 7, 0),
+            source: .schedule,
+            scheduleWindowStart: date(2026, 12, 2, 7, 0)
+        )
+        let suppression = schedule.suppressionAfterUserEnd(
+            at: date(2026, 12, 2, 8, 0),
+            session: scheduled,
+            current: nil,
+            calendar: calendar
+        )
+        #expect(suppression == date(2026, 12, 2, 7, 0))
+    }
+
     private func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int, _ minute: Int) -> Date {
         calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
     }

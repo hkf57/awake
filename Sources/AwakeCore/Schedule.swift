@@ -69,6 +69,21 @@ extension ScheduleConfig {
         return nil
     }
 
+    public func suppressionAfterUserEnd(
+        at date: Date,
+        session: Session,
+        current: Date?,
+        calendar: Calendar = .current
+    ) -> Date? {
+        if session.source == .schedule {
+            return session.scheduleWindowStart
+        }
+        guard let window = try? window(containing: date, calendar: calendar) else {
+            return current
+        }
+        return window.start
+    }
+
     public func sessionToStart(
         at date: Date,
         currentSession: Session?,
