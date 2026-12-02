@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -9,7 +9,9 @@ AGENT="$HOME/Library/LaunchAgents/$BUNDLE_ID.plist"
 cd "$ROOT"
 swift build -c release
 
+launchctl bootout "gui/$UID/$BUNDLE_ID" 2>/dev/null || true
 mkdir -p "$APP/Contents/MacOS" "$HOME/Library/LaunchAgents"
+rm -f "$APP/Contents/MacOS/Awake"
 cp "$ROOT/.build/release/Awake" "$APP/Contents/MacOS/Awake"
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -44,7 +46,6 @@ cat > "$AGENT" <<PLIST
 </dict>
 </plist>
 PLIST
-launchctl bootout "gui/$UID/$BUNDLE_ID" 2>/dev/null || true
 launchctl bootstrap "gui/$UID" "$AGENT"
 
 if [ -d "$HOME/.local/bin" ] || [[ ":$PATH:" == *":$HOME/.local/bin:"* ]]; then
